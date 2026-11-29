@@ -26,6 +26,7 @@
 - BUG-006: v0.1 manual price accepted invalid or negative typed numbers; validation added.
 - BUG-007: new scanner and vision assets weren't included in PWA cache; updated asset list/version.
 - BUG-008: old scanner test included duplicated asset assertion and no camera/data tests; comprehensive Node tests added.
+- BUG-009: artwork reference removal dialog was shadowed by scanner's own confirm function; fixed by using the browser's explicit window.confirm and tested in Chromium.
 
 ## Known limitations / open issues
 
