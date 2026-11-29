@@ -1,8 +1,9 @@
 name: RiftVault Phase 1 Tests
 on:
   push:
-    branches: [main, feature/phase1-continuous-scanner]
+    branches: [main]
   pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
