@@ -31,7 +31,7 @@
         button.type = 'button';
         button.textContent = 'Remove references';
         button.addEventListener('click', () => {
-          if (confirm('Remove all saved artwork references for ' + label(ref) + '?') &&
+          if (root.confirm('Remove all saved artwork references for ' + label(ref) + '?') &&
               Collection().removeReference(ref)) {
             updateCounts();
             status('Removed artwork references for ' + label(ref) + '. Collection cards were preserved.');
@@ -138,7 +138,7 @@
     clearCandidate();
     status(stream ? 'Ready for the next copy. Hold the next card steady.' : 'Ready for another photo.');
   }
-  function confirm() {
+  function confirmScan() {
     const card = { name: normalize($('scan-name').value), set: normalize($('scan-set').value), number: normalize($('scan-code').value) };
     if (!card.name) return status('Enter a card name before adding.');
     if (Collection().recordScan(card)) {
@@ -212,7 +212,7 @@
   }
   function init() {
     if (!$('scan-start')) return;
-    [['scan-start', start], ['scan-stop', stop], ['scan-next', next], ['scan-confirm', confirm],
+    [['scan-start', start], ['scan-stop', stop], ['scan-next', next], ['scan-confirm', confirmScan],
       ['scan-undo', undo], ['scan-ocr', runOCR], ['ref-add', addReference], ['catalog-import', importCatalog]]
       .forEach(([id, fn]) => $(id).addEventListener('click', fn));
     ['scan-name', 'scan-set', 'scan-code'].forEach(id => $(id).addEventListener('input', () => {
