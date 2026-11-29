@@ -23,7 +23,7 @@ jobs:
       - name: Unit and scanner workflow tests
         run: node --test tests/vision.test.cjs tests/collection.test.cjs tests/scanner.test.cjs tests/scanner-integration.test.cjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
