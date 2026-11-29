@@ -78,6 +78,10 @@
       if (!Array.isArray(state.artworkRefs)) state.artworkRefs = [];
       if (state.artworkRefs.length >= 15000) return false;
       state.artworkRefs.push({ ...card, fingerprint: reference.fingerprint });
+      if (!catalog().some(entry => id(entry) === id(card))) {
+        if (!Array.isArray(state.catalog)) state.catalog = [];
+        state.catalog.push(card);
+      }
     });
   }
   function importCatalog(entries) {
