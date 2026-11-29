@@ -73,3 +73,13 @@ test('removing artwork references does not delete owned cards',()=>{
   assert.equal(p.api.references().length,0);
   assert.deepEqual(p.get().cards,original.cards);
 });
+
+test('reference enrollment also registers previously unknown card metadata',()=>{
+  const p=setup(original);
+  const fingerprint={version:1,hash:'a'.repeat(16),colors:Array(48).fill(5),variance:180};
+  assert.equal(p.api.catalog().length,1);
+  assert(p.api.addReference({name:'New Card',set:'Sample',number:'009',fingerprint}));
+  assert.equal(p.api.catalog().length,2);
+  assert.equal(p.api.catalog()[1].name,'New Card');
+  assert.deepEqual(p.get().cards,original.cards);
+});
