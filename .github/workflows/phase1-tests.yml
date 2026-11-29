@@ -1,0 +1,17 @@
+name: Phase 1 smoke tests
+on:
+  push:
+    branches: [main, feature/phase1-continuous-scanner]
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js && node --check scanner.js && node --check sw.js
+      - run: node tests/scanner.test.cjs
