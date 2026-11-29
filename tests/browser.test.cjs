@@ -88,8 +88,13 @@ async function main(){
     const backup=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
     assert.equal(backup.artworkRefs.length,1);
     assert.deepEqual(backup.decks,old.decks);
+    page.on('dialog',dialog=>dialog.accept());
+    await page.getByRole('button',{name:'Scanner',exact:true}).click();
+    await page.getByRole('button',{name:'Remove references'}).click();
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('riftvault-v1')).artworkRefs.length===0);
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('riftvault-v1')).cards.find(c=>c.name==='Twilight Shroud')?.qty),1);
     assert.deepEqual(errors,[]);
-    console.log('PASS: Chromium camera stream, local artwork match, duplicate protection, manual correction, undo, v0.1 data preservation and backup');
+    console.log('PASS: Chromium artwork scanner, duplicate protection, undo, reference deletion, legacy data and backup');
   } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 main().catch(error=>{console.error(error);process.exitCode=1});
