@@ -65,3 +65,11 @@ test('malformed references and catalog records are rejected without mutation',()
   assert.equal(p.api.importCatalog([{bad:true}]),false);
   assert.deepEqual(p.get(),original);
 });
+test('removing artwork references does not delete owned cards',()=>{
+  const p=setup(original);
+  const fingerprint={version:1,hash:'f'.repeat(16),colors:Array(48).fill(4),variance:250};
+  assert(p.api.addReference({name:'Other',set:'A',number:'1',fingerprint}));
+  assert(p.api.removeReference({name:'Other',set:'A',number:'1'}));
+  assert.equal(p.api.references().length,0);
+  assert.deepEqual(p.get().cards,original.cards);
+});
