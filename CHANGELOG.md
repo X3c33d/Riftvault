@@ -7,6 +7,7 @@
 - Added automatic collection entry for high-confidence, unambiguous artwork matches; unmatched and ambiguous images are never automatically added.
 - Added scanner correction fields for name, set and collector number, photo import and optional Tesseract.js OCR fallback.
 - Added scanner Undo with last-scan snapshot safety: subsequent unrelated changes prevent destructive undo.
+- Added artwork reference deletion without touching collection entries; fixed confirmation-function shadowing found by the browser integration test.
 - Added offline local card metadata and artwork reference enrollment/import. Included one user-specified acceptance fixture: Twilight Shroud — Vendetta 031 (no artwork bundled).
 - Preserved and extended the original riftvault-v1 JSON collection format; added catalog and artwork fingerprint arrays as optional fields included in backups.
 - Kept all v0.1 collection, decks, manual pricing, external lookup, backup and legacy OCR functions; validated manual price input and incoming backup catalogs.
