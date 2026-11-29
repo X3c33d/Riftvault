@@ -13,8 +13,34 @@
   const records = () => Collection().references();
   const identity = Vision.identity;
   function updateCounts() {
-    $('scan-library-count').textContent = Collection().catalog().length + ' catalog cards · ' + records().length + ' artwork references';
+    const refs = records();
+    $('scan-library-count').textContent = Collection().catalog().length + ' catalog cards · ' + refs.length + ' artwork references';
     $('scan-undo').disabled = !Collection().canUndoScan();
+    const target = $('reference-list');
+    if (target && typeof target.replaceChildren === 'function') {
+      target.replaceChildren();
+      const displayed = new Set();
+      refs.forEach(ref => {
+        const key = identity(ref);
+        if (displayed.has(key)) return;
+        displayed.add(key);
+        const row = document.createElement('article');
+        const name = document.createElement('span');
+        name.textContent = label(ref);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Remove references';
+        button.addEventListener('click', () => {
+          if (confirm('Remove all saved artwork references for ' + label(ref) + '?') &&
+              Collection().removeReference(ref)) {
+            updateCounts();
+            status('Removed artwork references for ' + label(ref) + '. Collection cards were preserved.');
+          }
+        });
+        row.append(name, button);
+        target.append(row);
+      });
+    }
   }
   function setCandidate(card, confidence, raw = '') {
     if (!manualEditing) {
